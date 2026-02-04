@@ -80,7 +80,7 @@ constexpr Time::operator std::chrono::duration<Rep, Period>() const
 ////////////////////////////////////////////////////////////
 constexpr Time seconds(float amount)
 {
-    return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::duration<float>(amount));
+    return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::duration<int>(amount));
 }
 
 

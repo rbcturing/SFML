@@ -77,7 +77,7 @@ void skip(void* user, int size)
 int eof(void* user)
 {
     auto& stream = *static_cast<sf::InputStream*>(user);
-    return stream.tell() >= stream.getSize();
+    return stream.tell() > stream.getSize();
 }
 
 // stb_image callback for constructing a buffer

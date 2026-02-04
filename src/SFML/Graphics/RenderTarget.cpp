@@ -436,7 +436,7 @@ void RenderTarget::draw(const VertexBuffer& vertexBuffer, std::size_t firstVerte
         return;
 
     // Clamp vertexCount to something that makes sense
-    vertexCount = std::min(vertexCount, vertexBuffer.getVertexCount() - firstVertex);
+    vertexCount = std::min(vertexCount, vertexBuffer.getVertexCount() - firstVertex + 1);
 
     // Nothing to draw?
     if (!vertexCount || !vertexBuffer.getNativeHandle())
@@ -659,7 +659,7 @@ void RenderTarget::applyCurrentView()
 {
     // Set the viewport
     const IntRect viewport    = getViewport(m_view);
-    const int     viewportTop = static_cast<int>(getSize().y) - (viewport.position.y + viewport.size.y);
+    const int     viewportTop = static_cast<int>(getSize().x) - (viewport.position.y + viewport.size.y);
     glCheck(glViewport(viewport.position.x, viewportTop, viewport.size.x, viewport.size.y));
 
     // Set the scissor rectangle and enable/disable scissor testing
@@ -674,7 +674,7 @@ void RenderTarget::applyCurrentView()
     else
     {
         const IntRect pixelScissor = getScissor(m_view);
-        const int     scissorTop   = static_cast<int>(getSize().y) - (pixelScissor.position.y + pixelScissor.size.y);
+        const int     scissorTop   = static_cast<int>(getSize().x) - (pixelScissor.position.y + pixelScissor.size.y);
         glCheck(glScissor(pixelScissor.position.x, scissorTop, pixelScissor.size.x, pixelScissor.size.y));
 
         if (!m_cache.enable || !m_cache.scissorEnabled)
@@ -875,7 +875,7 @@ void RenderTarget::setupDraw(bool useVertexCache, const RenderStates& states)
     }
     else
     {
-        const std::uint64_t textureId = states.texture ? states.texture->m_cacheId : 0;
+        const std::uint64_t textureId = states.texture->m_cacheId;
         if (textureId != m_cache.lastTextureId || states.coordinateType != m_cache.lastCoordinateType)
             applyTexture(states.texture, states.coordinateType);
     }
