@@ -126,8 +126,8 @@ Packet& Packet::operator>>(std::uint8_t& data)
     if (checkSize(sizeof(data)))
     {
         std::memcpy(&data, &m_data[m_readPos], sizeof(data));
-        m_readPos += sizeof(data);
     }
+    m_readPos += sizeof(data);
 
     return *this;
 }

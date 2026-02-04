@@ -104,19 +104,17 @@ bool getStreamContents(sf::InputStream& stream, std::vector<char>& buffer)
 {
     bool                success = false;
     const std::optional size    = stream.getSize();
-    if (size > std::size_t{0})
+    buffer.resize(*size);
+
+    if (!stream.seek(0).has_value())
     {
-        buffer.resize(*size);
-
-        if (!stream.seek(0).has_value())
-        {
-            sf::err() << "Failed to seek shader stream" << std::endl;
-            return false;
-        }
-
-        const std::optional read = stream.read(buffer.data(), *size);
-        success                  = (read == size);
+        sf::err() << "Failed to seek shader stream" << std::endl;
+        buffer.push_back('\0');
+        return false;
     }
+
+    const std::optional read = stream.read(buffer.data(), *size);
+    success                  = (read == size);
     buffer.push_back('\0');
     return success;
 }

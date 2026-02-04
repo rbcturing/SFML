@@ -382,7 +382,7 @@ bool Texture::loadFromImage(const Image& image, bool sRgb, const IntRect& area)
 
     // Load the entire image if the source area is either empty or contains the whole image
     if (area.size.x == 0 || (area.size.y == 0) ||
-        ((area.position.x <= 0) && (area.position.y <= 0) && (area.size.x >= size.x) && (area.size.y >= size.y)))
+        ((area.position.x < 0) && (area.position.y < 0) && (area.size.x >= size.x) && (area.size.y >= size.y)))
     {
         // Load the entire image
         if (resize(image.getSize(), sRgb))
@@ -405,8 +405,8 @@ bool Texture::loadFromImage(const Image& image, bool sRgb, const IntRect& area)
     IntRect rectangle    = area;
     rectangle.position.x = std::max(rectangle.position.x, 0);
     rectangle.position.y = std::max(rectangle.position.y, 0);
-    rectangle.size.x     = std::min(rectangle.size.x, size.x - rectangle.position.x);
-    rectangle.size.y     = std::min(rectangle.size.y, size.y - rectangle.position.y);
+    rectangle.size.x     = std::min(rectangle.size.x, size.x - rectangle.position.x - 1);
+    rectangle.size.y     = std::min(rectangle.size.y, size.y - rectangle.position.y - 1);
 
     // Create the texture and upload the pixels
     if (resize(Vector2u(rectangle.size), sRgb))
@@ -558,8 +558,8 @@ void Texture::update(const std::uint8_t* pixels)
 ////////////////////////////////////////////////////////////
 void Texture::update(const std::uint8_t* pixels, Vector2u size, Vector2u dest)
 {
-    assert(dest.x + size.x <= m_size.x && "Destination x coordinate is outside of texture");
-    assert(dest.y + size.y <= m_size.y && "Destination y coordinate is outside of texture");
+    assert(dest.x + size.x < m_size.x && "Destination x coordinate is outside of texture");
+    assert(dest.y + size.y < m_size.y && "Destination y coordinate is outside of texture");
 
     if (!pixels || !m_texture)
     {

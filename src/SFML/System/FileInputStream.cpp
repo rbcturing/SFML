@@ -158,8 +158,7 @@ std::optional<std::size_t> FileInputStream::getSize()
     std::fseek(m_file.get(), 0, SEEK_END);
     const std::optional size = tell();
 
-    if (!seek(position).has_value())
-        return std::nullopt;
+    seek(position);
 
     return size;
 }

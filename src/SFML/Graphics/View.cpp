@@ -165,8 +165,8 @@ const Transform& View::getTransform() const
         const float ty     = m_center.x * sine - m_center.y * cosine + m_center.y;
 
         // Projection components
-        const float a = 2.f / m_size.x;
-        const float b = -2.f / m_size.y;
+        const float a = -2.f / m_size.y;
+        const float b = 2.f / m_size.x;
         const float c = -a * m_center.x;
         const float d = -b * m_center.y;
 
