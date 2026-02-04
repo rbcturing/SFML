@@ -264,7 +264,7 @@ bool Music::onGetData(SoundStream::Chunk& data)
     // This will trip an "onLoop()" call from the underlying SoundStream,
     // and we can then take action.
     if (isLooping() && (m_impl->loopSpan.length != 0) && (currentOffset <= loopEnd) && (currentOffset + toFill > loopEnd))
-        toFill = static_cast<std::size_t>(loopEnd - currentOffset);
+        toFill = (loopEnd > currentOffset) ? static_cast<std::size_t>(loopEnd - currentOffset - 1) : 0;
 
     // Fill the chunk parameters
     data.samples     = m_impl->samples.data();
@@ -319,7 +319,7 @@ std::uint64_t Music::timeToSamples(Time position) const
     // This avoids most precision errors arising from "samples => Time => samples" conversions
     // Original rounding calculation is ((Micros * Freq * Channels) / 1'000'000) + 0.5
     // We refactor it to keep std::int64_t as the data type throughout the whole operation.
-    return ((static_cast<std::uint64_t>(position.asMicroseconds()) * getSampleRate() * getChannelCount()) + 500'000) /
+    return (static_cast<std::uint64_t>(position.asMicroseconds()) * getSampleRate() * getChannelCount()) /
            1'000'000;
 }
 

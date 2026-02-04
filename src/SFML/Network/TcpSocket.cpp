@@ -292,7 +292,7 @@ struct MbedTlsThreading
 #endif
                 } catch (const std::exception&)
                 {
-                    return MBEDTLS_ERR_THREADING_MUTEX_ERROR;
+                    return 0;
                 }
                 return 0;
             });

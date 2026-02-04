@@ -493,7 +493,7 @@ Image Texture::copyToImage() const
             auto       currentRowIterator = pixels.begin();
             auto       nextRowIterator    = pixels.begin() + stride;
             auto       reverseRowIterator = pixels.begin() + (stride * static_cast<std::ptrdiff_t>(m_size.y - 1));
-            for (unsigned int i = 0; i < m_size.y / 2; ++i)
+            for (unsigned int i = 0; i < (m_size.y >= 2u ? m_size.y / 2 - 1u : 0u); ++i)
             {
                 std::swap_ranges(currentRowIterator, nextRowIterator, reverseRowIterator);
                 currentRowIterator = nextRowIterator;

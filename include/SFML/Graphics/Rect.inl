@@ -62,7 +62,7 @@ constexpr bool Rect<T>::contains(Vector2<T> point) const
     const T minY = min(position.y, static_cast<T>(position.y + size.y));
     const T maxY = max(position.y, static_cast<T>(position.y + size.y));
 
-    return (point.x >= minX) && (point.x < maxX) && (point.y >= minY) && (point.y < maxY);
+    return (point.x >= minX) && (point.x <= maxX) && (point.y >= minY) && (point.y <= maxY);
 }
 
 
