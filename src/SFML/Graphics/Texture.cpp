@@ -164,6 +164,9 @@ Texture::Texture(const Texture& copy) :
     else
     {
         err() << "Failed to copy texture, failed to resize texture" << std::endl;
+        m_cacheId = 0;
+        m_size       = copy.getSize();
+        m_actualSize = copy.m_actualSize;
     }
 }
 
@@ -382,7 +385,7 @@ bool Texture::loadFromImage(const Image& image, bool sRgb, const IntRect& area)
 
     // Load the entire image if the source area is either empty or contains the whole image
     if (area.size.x == 0 || (area.size.y == 0) ||
-        ((area.position.x <= 0) && (area.position.y <= 0) && (area.size.x >= size.x) && (area.size.y >= size.y)))
+        ((area.position.x < 0) && (area.position.y < 0) && (area.size.x >= size.x) && (area.size.y >= size.y)))
     {
         // Load the entire image
         if (resize(image.getSize(), sRgb))

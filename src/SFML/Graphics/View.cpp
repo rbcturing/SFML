@@ -88,8 +88,8 @@ void View::setScissor(const FloatRect& scissor)
     assert(scissor.position.y >= 0.0f && scissor.position.y <= 1.0f && "scissor.position.y must lie within [0, 1]");
     assert(scissor.size.x >= 0.0f && "scissor.size.x must lie within [0, 1]");
     assert(scissor.size.y >= 0.0f && "scissor.size.y must lie within [0, 1]");
-    assert(scissor.position.x + scissor.size.x <= 1.0f && "scissor.position.x + scissor.size.x must lie within [0, 1]");
-    assert(scissor.position.y + scissor.size.y <= 1.0f && "scissor.position.y + scissor.size.y must lie within [0, 1]");
+    assert(scissor.position.x + scissor.size.x < 1.0f && "scissor.position.x + scissor.size.x must lie within [0, 1]");
+    assert(scissor.position.y + scissor.size.y < 1.0f && "scissor.position.y + scissor.size.y must lie within [0, 1]");
 
     m_scissor = scissor;
 }
@@ -165,8 +165,8 @@ const Transform& View::getTransform() const
         const float ty     = m_center.x * sine - m_center.y * cosine + m_center.y;
 
         // Projection components
-        const float a = 2.f / m_size.x;
-        const float b = -2.f / m_size.y;
+        const float a = -2.f / m_size.y;
+        const float b = 2.f / m_size.x;
         const float c = -a * m_center.x;
         const float d = -b * m_center.y;
 

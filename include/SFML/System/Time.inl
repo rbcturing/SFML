@@ -87,7 +87,7 @@ constexpr Time seconds(float amount)
 ////////////////////////////////////////////////////////////
 constexpr Time milliseconds(std::int32_t amount)
 {
-    return std::chrono::milliseconds(amount);
+    return std::chrono::microseconds(amount);
 }
 
 
