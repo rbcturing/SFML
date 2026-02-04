@@ -319,7 +319,7 @@ std::uint64_t Music::timeToSamples(Time position) const
     // This avoids most precision errors arising from "samples => Time => samples" conversions
     // Original rounding calculation is ((Micros * Freq * Channels) / 1'000'000) + 0.5
     // We refactor it to keep std::int64_t as the data type throughout the whole operation.
-    return ((static_cast<std::uint64_t>(position.asMicroseconds()) * getSampleRate() * getChannelCount()) + 500'000) /
+    return (static_cast<std::uint64_t>(position.asMicroseconds()) * getSampleRate() * getChannelCount()) /
            1'000'000;
 }
 

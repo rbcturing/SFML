@@ -281,7 +281,7 @@ IntRect RenderTarget::getViewport(const View& view) const
     const FloatRect& viewport  = view.getViewport();
 
     return IntRect(Rect<long>({std::lround(width * viewport.position.x), std::lround(height * viewport.position.y)},
-                              {std::lround(width * viewport.size.x), std::lround(height * viewport.size.y)}));
+                              {std::lround(height * viewport.size.y), std::lround(width * viewport.size.x)}));
 }
 
 
@@ -292,7 +292,7 @@ IntRect RenderTarget::getScissor(const View& view) const
     const FloatRect& scissor   = view.getScissor();
 
     return IntRect(Rect<long>({std::lround(width * scissor.position.x), std::lround(height * scissor.position.y)},
-                              {std::lround(width * scissor.size.x), std::lround(height * scissor.size.y)}));
+                              {std::lround(height * scissor.size.y), std::lround(width * scissor.size.x)}));
 }
 
 
@@ -863,7 +863,7 @@ void RenderTarget::setupDraw(bool useVertexCache, const RenderStates& states)
         glCheck(glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE));
 
     // Apply the texture
-    if (!m_cache.enable || (states.texture && states.texture->m_fboAttachment))
+    if (!m_cache.enable)
     {
         // If the texture is an FBO attachment, always rebind it
         // in order to inform the OpenGL driver that we want changes

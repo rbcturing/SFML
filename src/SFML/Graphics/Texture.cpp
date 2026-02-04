@@ -164,6 +164,7 @@ Texture::Texture(const Texture& copy) :
     else
     {
         err() << "Failed to copy texture, failed to resize texture" << std::endl;
+        m_cacheId = 0;
     }
 }
 
